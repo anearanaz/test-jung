@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Test de Jung - 4 Colores</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f4f4f4; padding: 20px; }
+    .card { background: #fff; border-radius: 12px; padding: 20px; margin-bottom: 20px; box-shadow: 0 2px 6px rgba(0,0,0,0.1); }
+    h2 { color: #333; }
+    button { padding: 10px 15px; border: none; border-radius: 8px; cursor: pointer; background: #4CAF50; color: white; font-size: 16px; }
+    button:hover { background: #45a049; }
+    .result { font-size: 18px; font-weight: bold; margin-top: 20px; }
+  </style>
+</head>
+<body>
+  <h1>Test de Jung de los 4 Colores</h1>
+
+  <form id="quizForm">
+    <div class="card">
+      <h2>1. Cuando te enfrentas a un reto, normalmente:</h2>
+      <label><input type="radio" name="q1" value="rojo"> Actúo rápido, prefiero decidir y avanzar</label><br>
+      <label><input type="radio" name="q1" value="amarillo"> Busco ideas creativas y nuevas formas</label><br>
+      <label><input type="radio" name="q1" value="verde"> Escucho a los demás y trato de colaborar</label><br>
+      <label><input type="radio" name="q1" value="azul"> Analizo los datos antes de decidir</label>
+    </div>
+
+    <div class="card">
+      <h2>2. En un equipo, tu rol natural es:</h2>
+      <label><input type="radio" name="q2" value="rojo"> El que toma la iniciativa y dirige</label><br>
+      <label><input type="radio" name="q2" value="amarillo"> El que motiva y genera entusiasmo</label><br>
+      <label><input type="radio" name="q2" value="verde"> El que apoya y busca la armonía</label><br>
+      <label><input type="radio" name="q2" value="azul"> El que organiza y asegura la calidad</label>
+    </div>
+
+    <div class="card">
+      <h2>3. Tus amigos te describen como:</h2>
+      <label><input type="radio" name="q3" value="rojo"> Determinado/a, directo/a</label><br>
+      <label><input type="radio" name="q3" value="amarillo"> Alegre, sociable</label><br>
+      <label><input type="radio" name="q3" value="verde"> Paciente, confiable</label><br>
+      <label><input type="radio" name="q3" value="azul"> Responsable, detallista</label>
+    </div>
+
+    <div class="card">
+      <h2>4. Cuando algo sale mal, tu reacción más común es:</h2>
+      <label><input type="radio" name="q4" value="rojo"> Actuar de inmediato para solucionarlo</label><br>
+      <label><input type="radio" name="q4" value="amarillo"> Buscar alternativas creativas y nuevas</label><br>
+      <label><input type="radio" name="q4" value="verde"> Mantener la calma y esperar que mejore</label><br>
+      <label><input type="radio" name="q4" value="azul"> Analizar qué salió mal para corregirlo</label>
+    </div>
+
+    <div class="card">
+      <h2>5. Lo que más valoras en tu vida es:</h2>
+      <label><input type="radio" name="q5" value="rojo"> Lograr metas y sentir éxito</label><br>
+      <label><input type="radio" name="q5" value="amarillo"> Disfrutar, divertirme y compartir</label><br>
+      <label><input type="radio" name="q5" value="verde"> La estabilidad y las relaciones</label><br>
+      <label><input type="radio" name="q5" value="azul"> El orden, la seguridad y el conocimiento</label>
+    </div>
+
+    <button type="button" onclick="calculateResult()">Ver resultado</button>
+  </form>
+
+  <div id="result" class="result"></div>
+
+  <script>
+    function calculateResult() {
+      const form = document.getElementById('quizForm');
+      const answers = new FormData(form);
+      let scores = { rojo: 0, amarillo: 0, verde: 0, azul: 0 };
+
+      for (let value of answers.values()) {
+        scores[value]++;
+      }
+
+      let maxColor = Object.keys(scores).reduce((a, b) => scores[a] > scores[b] ? a : b);
+
+      let descriptions = {
+        rojo: '🔴 Rojo: Líder, decidido/a, orientado/a a resultados.',
+        amarillo: '🟡 Amarillo: Creativo/a, sociable, entusiasta.',
+        verde: '🟢 Verde: Paciente, empático/a, conciliador/a.',
+        azul: '🔵 Azul: Analítico/a, organizado/a, responsable.'
+      };
+
+      document.getElementById('result').innerText = descriptions[maxColor];
+    }
+  </script>
+</body>
+</html>
